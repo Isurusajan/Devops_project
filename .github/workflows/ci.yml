@@ -1,0 +1,40 @@
+name: DevOps Automated CI Pipeline
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Build Docker Image
+        run: |
+          docker build -t my-devops-app .
+
+      - name: Run Container
+        run: |
+          docker run -d -p 5000:5000 --name test-app my-devops-app
+
+      - name: Wait for service to start
+        run: sleep 3
+
+      - name: Run Automated Health Check
+        run: |
+          python scripts/health_check.py
+
+      - name: Cleanup Container
+        if: always()
+        run: |
+          docker stop test-app || true
