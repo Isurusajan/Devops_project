@@ -1,0 +1,40 @@
+---
+- name: Production Web Server Setup & Hardening
+  hosts: webservers
+  become: yes # Root (sudo) permissions වලින් run කරන්න
+
+  tasks:
+    # 1. Linux Package Cache එක Update කිරීම
+    - name: Update apt package cache
+      apt:
+        update_cache: yes
+        cache_valid_time: 3600
+
+    # 2. අවශ්‍ය Tools install කිරීම (curl, git, ufw)
+    - name: Install prerequisite packages
+      apt:
+        name:
+          - curl
+          - git
+          - ufw
+        state: present
+
+    # 3. Nginx Web Server install කිරීම
+    - name: Install Nginx Web Server
+      apt:
+        name: nginx
+        state: latest
+
+    # 4. Nginx Service එක Start කරලා Boot වෙද්දී Auto-Start වෙන්න හැදීම
+    - name: Ensure Nginx is started and enabled on boot
+      service:
+        name: nginx
+        state: started
+        enabled: yes
+
+    # 5. Port 80 (HTTP) Firewall එකෙන් Open කිරීම
+    - name: Allow HTTP traffic through UFW firewall
+      ufw:
+        rule: allow
+        port: "80"
+        proto: tcp
