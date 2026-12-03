@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: devops-app-deployment
+  labels:
+    app: devops-web-app
+spec:
+  replicas: 2 # අපේ App එකේ Containers 2ක් එකපාර හැමවෙලේම run වෙන්න ඕනේ!
+  selector:
+    matchLabels:
+      app: devops-web-app
+  template:
+    metadata:
+      labels:
+        app: devops-web-app
+    spec:
+      containers:
+        - name: web-app
+          image: my-devops-app:latest # අපි මුලින් හදපු Docker image එක!
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
+          resources:
+            limits:
+              cpu: "500m"
+              memory: "256Mi"
+            requests:
+              cpu: "100m"
+              memory: "128Mi"

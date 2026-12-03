@@ -1,0 +1,11 @@
+global:
+  scrape_interval: 5s # හැම තත්පර 5කටම සැරයක් metrics එකතු කරන්න
+
+scrape_configs:
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  - job_name: "devops-web-app"
+    static_configs:
+      - targets: ["web-app:5000"]
