@@ -21,11 +21,22 @@ jobs:
 
       - name: Build Docker Image
         run: |
-          docker build -t my-devops-app .
+          docker build -t my-devops-app:latest .
+
+      # 🛡️ DevSecOps: Container Image Security Scan with Trivy
+      - name: Run Trivy Vulnerability Scanner
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: "my-devops-app:latest"
+          format: "table"
+          exit-code: "0" # Security Report එක පෙන්නනවා (strict block ඕන නම් "1" දාන්න පුළුවන්)
+          ignore-unfixed: true
+          vuln-type: "os,library"
+          severity: "CRITICAL,HIGH"
 
       - name: Run Container
         run: |
-          docker run -d -p 5000:5000 --name test-app my-devops-app
+          docker run -d -p 5000:5000 --name test-app my-devops-app:latest
 
       - name: Wait for service to start
         run: sleep 3
