@@ -1,5 +1,12 @@
 __pycache__/
 *.pyc
 .env
-*.loggit 
+*.log
 backups/*.sql
+
+# Terraform files (provider binaries & sensitive state files ignore කිරීම)
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfvars
